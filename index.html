@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MMC Center - Cours à Domicile</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#f5f8ff;
+color:#333;
+}
+
+/* HEADER */
+
+header{
+background:linear-gradient(135deg,#003366,#0066cc);
+color:white;
+padding:20px 8%;
+position:fixed;
+width:100%;
+top:0;
+z-index:1000;
+box-shadow:0 3px 10px rgba(0,0,0,0.2);
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:30px;
+font-weight:700;
+color:#FFD700;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:25px;
+}
+
+nav ul li a{
+text-decoration:none;
+color:white;
+font-weight:500;
+transition:.3s;
+}
+
+nav ul li a:hover{
+color:#FFD700;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+background:
+linear-gradient(rgba(0,51,102,.75),rgba(0,102,204,.75)),
+url("https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1200");
+background-size:cover;
+background-position:center;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+padding:20px;
+}
+
+.hero-content{
+animation:fadeIn 2s;
+}
+
+.hero h1{
+font-size:60px;
+margin-bottom:15px;
+}
+
+.hero p{
+font-size:24px;
+margin-bottom:30px;
+}
+
+.btn{
+display:inline-block;
+padding:14px 30px;
+margin:10px;
+border-radius:50px;
+text-decoration:none;
+font-weight:bold;
+transition:.4s;
+}
+
+.btn-primary{
+background:#FFD700;
+color:#003366;
+}
+
+.btn-secondary{
+background:white;
+color:#003366;
+}
+
+.btn:hover{
+transform:translateY(-5px);
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* SECTION */
+
+section{
+padding:90px 10%;
+}
+
+.section-title{
+text-align:center;
+font-size:40px;
+color:#003366;
+margin-bottom:40px;
+}
+
+/* ABOUT */
+
+.about{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:center;
+}
+
+.about img{
+width:100%;
+border-radius:20px;
+}
+
+/* CARDS */
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card h3{
+color:#0066cc;
+margin-bottom:15px;
+}
+
+/* AVANTAGES */
+
+.avantages{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.avantage{
+background:#003366;
+color:white;
+padding:25px;
+border-radius:15px;
+text-align:center;
+}
+
+/* GALERIE */
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.gallery img{
+width:100%;
+height:250px;
+object-fit:cover;
+border-radius:15px;
+transition:.5s;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+
+/* TEMOIGNAGES */
+
+.testimonials{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:25px;
+}
+
+.testimonial{
+background:white;
+padding:25px;
+border-left:5px solid #FFD700;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+/* FORMULAIRE */
+
+form{
+max-width:700px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+input,select,textarea{
+padding:15px;
+border:1px solid #ddd;
+border-radius:10px;
+}
+
+button{
+padding:15px;
+border:none;
+background:#0066cc;
+color:white;
+border-radius:10px;
+cursor:pointer;
+font-size:18px;
+}
+
+button:hover{
+background:#003366;
+}
+
+/* CONTACT */
+
+.contact{
+text-align:center;
+font-size:20px;
+}
+
+.socials a{
+margin:10px;
+text-decoration:none;
+font-size:22px;
+color:#0066cc;
+}
+
+/* FOOTER */
+
+footer{
+background:#003366;
+color:white;
+text-align:center;
+padding:25px;
+}
+
+/* ANIMATION */
+
+.hidden{
+opacity:0;
+transform:translateY(50px);
+transition:1s;
+}
+
+.show{
+opacity:1;
+transform:translateY(0);
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:40px;
+}
+
+.about{
+grid-template-columns:1fr;
+}
+
+nav ul{
+display:none;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<div class="logo">MMC Center</div>
+
+<ul>
+<li><a href="#about">À propos</a></li>
+<li><a href="#cours">Cours</a></li>
+<li><a href="#galerie">Galerie</a></li>
+<li><a href="#inscription">Inscription</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="hero">
+
+<div class="hero-content">
+<h1>MMC Center</h1>
+
+<p>Votre apprentissage, notre passion</p>
+
+<a href="#inscription" class="btn btn-primary">Inscription</a>
+
+<a href="#contact" class="btn btn-secondary">Contactez-nous</a>
+
+</div>
+
+</section>
+
+<section id="about" class="hidden">
+
+<h2 class="section-title">À propos de nous</h2>
+
+<div class="about">
+
+<div>
+<p>
+MMC Center est un centre d'encadrement à domicile spécialisé
+dans l'accompagnement scolaire des élèves afin d'améliorer
+leurs performances académiques.
+</p>
+
+<br>
+
+<h3>Notre mission</h3>
+
+<ul>
+<li>Aider les élèves à réussir.</li>
+<li>Renforcer leurs connaissances.</li>
+<li>Préparer efficacement aux examens.</li>
+</ul>
+
+</div>
+
+<img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800">
+
+</div>
+
+</section>
+
+<section id="cours" class="hidden">
+
+<h2 class="section-title">Nos Cours</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Français</h3>
+<p>Lecture, Orthographe, Grammaire, Rédaction.</p>
+</div>
+
+<div class="card">
+<h3>Mathématiques</h3>
+<p>Calcul, Algèbre, Géométrie.</p>
+</div>
+
+<div class="card">
+<h3>Informatique</h3>
+<p>Word, Excel, Internet, Programmation.</p>
+</div>
+
+<div class="card">
+<h3>Préparation Examens</h3>
+<p>ENAFEP, TENASOSP, Dissertation, Examens d'État.</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="hidden">
+
+<h2 class="section-title">Pourquoi choisir MMC Center ?</h2>
+
+<div class="avantages">
+
+<div class="avantage">👨‍🏫 Enseignants qualifiés</div>
+<div class="avantage">🏠 Cours à domicile</div>
+<div class="avantage">📈 Suivi personnalisé</div>
+<div class="avantage">⏰ Horaires flexibles</div>
+<div class="avantage">🏆 Résultats garantis</div>
+
+</div>
+
+</section>
+
+<section id="galerie" class="hidden">
+
+<h2 class="section-title">Galerie</h2>
+
+<div class="gallery">
+
+<img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800">
+<img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?w=800">
+<img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800">
+<img src="https://images.unsplash.com/photo-1588072432836-e10032774350?w=800">
+<img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800">
+
+</div>
+
+</section>
+
+<section class="hidden">
+
+<h2 class="section-title">Témoignages</h2>
+
+<div class="testimonials">
+
+<div class="testimonial">
+<h3>Marie K.</h3>
+<p>Grâce à MMC Center, j'ai réussi mon ENAFEP.</p>
+</div>
+
+<div class="testimonial">
+<h3>Jean B.</h3>
+<p>Les cours de mathématiques m'ont beaucoup aidé.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="inscription" class="hidden">
+
+<h2 class="section-title">Formulaire d'inscription</h2>
+
+<form>
+
+<input type="text" placeholder="Nom complet">
+
+<input type="text" placeholder="Classe">
+
+<input type="tel" placeholder="Téléphone">
+
+<input type="text" placeholder="Adresse">
+
+<select>
+<option>Choisir un cours</option>
+<option>Français</option>
+<option>Mathématiques</option>
+<option>Informatique</option>
+<option>Préparation examens</option>
+</select>
+
+<button>S'inscrire</button>
+
+</form>
+
+</section>
+
+<section id="contact" class="hidden">
+
+<h2 class="section-title">Contact</h2>
+
+<div class="contact">
+
+<p><strong>MMC Center</strong></p>
+
+<p>📞 0815025555</p>
+
+<div class="socials">
+<a href="#">WhatsApp</a>
+<a href="#">Facebook</a>
+<a href="#">Instagram</a>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+<p>© 2026 MMC Center - Tous droits réservés</p>
+<p>Politique de confidentialité | Conditions d'utilisation</p>
+</footer>
+
+<script>
+
+const hiddenElements =
+document.querySelectorAll('.hidden');
+
+const observer =
+new IntersectionObserver((entries)=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+entry.target.classList.add('show');
+}
+
+});
+
+});
+
+hiddenElements.forEach(el=>{
+observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>
